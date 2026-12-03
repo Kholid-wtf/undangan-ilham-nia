@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Ilham & Neng Nia</title>
+
+  <!-- Google Fonts: Editorial Script, Serif & Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- Definisi Gradasi Silver Metalik & Simbol Ornamen Mewah (Reusable SVG) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="silverMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+        <stop offset="50%" stop-color="#d4d4d8" stop-opacity="0.88" />
+        <stop offset="100%" stop-color="#71717a" stop-opacity="0.92" />
+      </linearGradient>
+
+      <!-- Ornamen Mandala Luxury (Berputar Halus di Belakang Judul) -->
+      <symbol id="ornamentMandala" viewBox="0 0 240 240">
+        <circle cx="120" cy="120" r="108" fill="none" stroke="url(#silverMetallic)" stroke-width="0.6" stroke-dasharray="3 5" />
+        <circle cx="120" cy="120" r="94" fill="none" stroke="url(#silverMetallic)" stroke-width="0.8" />
+        <circle cx="120" cy="120" r="76" fill="none" stroke="url(#silverMetallic)" stroke-width="0.5" stroke-dasharray="2 4" />
+        <g stroke="url(#silverMetallic)" stroke-width="0.7" fill="none">
+          <polygon points="120,14 146,94 226,120 146,146 120,226 94,146 14,120 94,94" />
+          <polygon points="120,14 146,94 226,120 146,146 120,226 94,146 14,120 94,94" transform="rotate(45 120 120)" />
+          <circle cx="120" cy="26" r="3" />
+          <circle cx="120" cy="214" r="3" />
+          <circle cx="26" cy="120" r="3" />
+          <circle cx="214" cy="120" r="3" />
+        </g>
+      </symbol>
+
+      <!-- Ornamen Pembatas Simetris Mewah -->
+      <symbol id="ornamentDivider" viewBox="0 0 320 36">
+        <path d="M12 18 H122 M198 18 H308" stroke="url(#silverMetallic)" stroke-width="0.9" stroke-linecap="round" />
+        <path d="M132 18 L144 10 L160 18 L144 26 Z" fill="none" stroke="url(#silverMetallic)" stroke-width="1" />
+        <path d="M160 18 L176 10 L188 18 L176 26 Z" fill="none" stroke="url(#silverMetallic)" stroke-width="1" />
+        <polygon points="160,12 166,18 160,24 154,18" fill="url(#silverMetallic)" />
+        <path d="M118 18 C110 8, 96 8, 90 15 C98 14, 108 15, 118 18 Z" fill="url(#silverMetallic)" opacity="0.78" />
+        <path d="M202 18 C210 8, 224 8, 230 15 C222 14, 212 15, 202 18 Z" fill="url(#silverMetallic)" opacity="0.78" />
+        <circle cx="80" cy="18" r="1.8" fill="url(#silverMetallic)" />
+        <circle cx="240" cy="18" r="1.8" fill="url(#silverMetallic)" />
+      </symbol>
+
+      <!-- Ornamen Mahkota Floral Atas -->
+      <symbol id="ornamentCrown" viewBox="0 0 220 44">
+        <path d="M30 34 Q110 10 190 34" fill="none" stroke="url(#silverMetallic)" stroke-width="0.9" />
+        <path d="M110 6 C114 14, 122 18, 110 26 C98 18, 106 14, 110 6 Z" fill="url(#silverMetallic)" />
+        <path d="M96 22 C84 12, 68 14, 62 24 C74 22, 86 22, 96 22 Z" fill="none" stroke="url(#silverMetallic)" stroke-width="1" />
+        <path d="M124 22 C136 12, 152 14, 158 24 C146 22, 134 22, 124 22 Z" fill="none" stroke="url(#silverMetallic)" stroke-width="1" />
+        <circle cx="110" cy="33" r="2.2" fill="url(#silverMetallic)" />
+        <circle cx="52" cy="30" r="1.5" fill="url(#silverMetallic)" />
+        <circle cx="168" cy="30" r="1.5" fill="url(#silverMetallic)" />
+      </symbol>
+
+      <!-- Ornamen Sudut Ukiran (Corner Filigree) -->
+      <symbol id="ornamentCorner" viewBox="0 0 72 72">
+        <path d="M4 68 V18 C4 10, 10 4, 18 4 H68" fill="none" stroke="url(#silverMetallic)" stroke-width="1.2" />
+        <path d="M10 60 V22 C10 15, 15 10, 22 10 H60" fill="none" stroke="url(#silverMetallic)" stroke-width="0.7" opacity="0.7" />
+        <path d="M14 14 C24 14, 30 20, 26 28 C20 26, 16 20, 14 14 Z" fill="url(#silverMetallic)" opacity="0.88" />
+        <circle cx="34" cy="14" r="1.6" fill="url(#silverMetallic)" />
+        <circle cx="14" cy="34" r="1.6" fill="url(#silverMetallic)" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Audio Latar: musik.mp3 (Nadin Amizah - Di Akhir Perang) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="musik.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ================= COVER PEMBUKA ================= -->
+  <div class="cover-screen" id="coverScreen">
+    <div class="cover-inner">
+      <div class="ambient-shimmer"></div>
+
+      <!-- 4 Sudut Ornamen Ukiran di Cover -->
+      <svg class="corner-ornament tl"><use href="#ornamentCorner" /></svg>
+      <svg class="corner-ornament tr"><use href="#ornamentCorner" /></svg>
+      <svg class="corner-ornament bl"><use href="#ornamentCorner" /></svg>
+      <svg class="corner-ornament br"><use href="#ornamentCorner" /></svg>
+
+      <div class="cover-top-wrap">
+        <svg class="ornament-crown"><use href="#ornamentCrown" /></svg>
+        <div class="cover-top-label">The Wedding Invitation</div>
+      </div>
+
+      <div class="cover-center">
+        <svg class="mandala-ornament"><use href="#ornamentMandala" /></svg>
+        <h1 class="cover-names silver-gradient-text">Ilham &amp; Neng Nia</h1>
+        <div class="cover-date">27 &bull; 12 &bull; 26</div>
+        <svg class="ornament-divider"><use href="#ornamentDivider" /></svg>
+
+        <!-- Hitungan Mundur di Cover -->
+        <div class="cover-countdown">
+          <div class="cover-cd-item">
+            <span class="cover-cd-num silver-gradient-text" id="coverCdDays">00</span>
+            <span class="cover-cd-lbl">Hari</span>
+          </div>
+          <div class="cover-cd-item">
+            <span class="cover-cd-num silver-gradient-text" id="coverCdHours">00</span>
+            <span class="cover-cd-lbl">Jam</span>
+          </div>
+          <div class="cover-cd-item">
+            <span class="cover-cd-num silver-gradient-text" id="coverCdMinutes">00</span>
+            <span class="cover-cd-lbl">Menit</span>
+          </div>
+          <div class="cover-cd-item">
+            <span class="cover-cd-num silver-gradient-text" id="coverCdSeconds">00</span>
+            <span class="cover-cd-lbl">Detik</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="guest-box">
+        <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <div class="guest-name silver-gradient-text" id="guestNameDisplay">Tamu Undangan</div>
+        <button class="btn-open" id="btnOpenInvitation">
+          <span>Buka Undangan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= KONTEN UTAMA UNDANGAN ================= -->
+  <main class="invitation-wrapper">
+
+    <!-- 1. HERO SECTION (SCROLL BAWAH) -->
+    <section class="hero-section">
+      <div class="ambient-shimmer"></div>
+      <svg class="corner-ornament tl"><use href="#ornamentCorner" /></svg>
+      <svg class="corner-ornament tr"><use href="#ornamentCorner" /></svg>
+
+      <div class="hero-center-stage">
+        <svg class="mandala-ornament hero-mandala"><use href="#ornamentMandala" /></svg>
+        <svg class="ornament-crown"><use href="#ornamentCrown" /></svg>
+        <div class="hero-kicker">The Wedding Celebration</div>
+        <h1 class="cover-names silver-gradient-text">Ilham &amp; Neng Nia</h1>
+        <div class="cover-date">27 &bull; 12 &bull; 26</div>
+        <svg class="ornament-divider"><use href="#ornamentDivider" /></svg>
+      </div>
+
+      <div class="scroll-hint">Scroll ke bawah</div>
+    </section>
+
+    <!-- 2. PROFIL MEMPELAI (AUTO-SLIDE SAMPING OTOMATIS + BG FOTO BLUR + ORNAMEN) -->
+    <section class="couple-slider-section">
+      <div class="blur-bg-layer" style="background-image: url('hitam.jpg');"></div>
+
+      <div class="section-top-bar reveal">
+        <svg class="ornament-crown"><use href="#ornamentCrown" /></svg>
+        <span class="section-kicker">The Bride &amp; Groom</span>
+        <div class="swipe-hint-pill">
+          <span class="live-dot"></span>
+          <span>Auto Slide Samping</span>
+        </div>
+      </div>
+
+      <div class="horizontal-track" id="coupleTrack">
+        <!-- Slide 1: Mempelai Pria -->
+        <div class="horizontal-slide">
+          <div class="glass-profile-card ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner tr"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner bl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+
+            <img src="ilham.jpg" alt="Ilham Sudarmawan" class="profile-slide-img" />
+            <div class="profile-slide-body">
+              <svg class="ornament-divider small"><use href="#ornamentDivider" /></svg>
+              <h2 class="script-name-silver silver-gradient-text">Ilham Sudarmawan</h2>
+              <div class="parent-label-light">Putra dari</div>
+              <div class="parent-names-light">
+                Bapak Sumarna &amp; Ibu Marliah
+              </div>
+              <a href="https://instagram.com/ilhamsdrmwn07" target="_blank" rel="noopener" class="btn-ig-light">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1"></circle>
+                </svg>
+                <span>ilhamsdrmwn07</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Mempelai Wanita -->
+        <div class="horizontal-slide">
+          <div class="glass-profile-card ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner tr"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner bl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+
+            <img src="nia.jpg" alt="Neng Nia Yuningsih" class="profile-slide-img" />
+            <div class="profile-slide-body">
+              <svg class="ornament-divider small"><use href="#ornamentDivider" /></svg>
+              <h2 class="script-name-silver silver-gradient-text">Neng Nia Yuningsih</h2>
+              <div class="parent-label-light">Putri dari</div>
+              <div class="parent-names-light">
+                Bapak Iya Suryadi &amp; Ibu Karnasih
+              </div>
+              <a href="https://instagram.com/nianeng4" target="_blank" rel="noopener" class="btn-ig-light">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1"></circle>
+                </svg>
+                <span>nianeng4</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-controls">
+        <button type="button" class="slider-arrow" onclick="manualSlide('coupleTrack', -1)">&#8592;</button>
+        <div class="slider-dots" id="coupleDots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+        </div>
+        <button type="button" class="slider-arrow" onclick="manualSlide('coupleTrack', 1)">&#8594;</button>
+      </div>
+    </section>
+
+    <!-- 3. AYAT SUCI & COUNTDOWN (BG FOTO BLUR + ORNAMEN SUDUT) -->
+    <section class="verse-countdown-section">
+      <div class="blur-bg-layer" style="background-image: url('1.jpg');"></div>
+
+      <div class="glass-card ornate-card reveal">
+        <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner tr"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner bl"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+
+        <svg class="ornament-crown"><use href="#ornamentCrown" /></svg>
+        <p class="verse-text silver-body-gradient">
+          “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”
+        </p>
+        <div class="verse-ref">QS. Ar-Rum : 21</div>
+        <svg class="ornament-divider small"><use href="#ornamentDivider" /></svg>
+
+        <div class="countdown-grid" id="countdownTimer">
+          <div class="countdown-item">
+            <div class="num silver-gradient-text" id="cdDays">00</div>
+            <div class="lbl">Hari</div>
+          </div>
+          <div class="countdown-item">
+            <div class="num silver-gradient-text" id="cdHours">00</div>
+            <div class="lbl">Jam</div>
+          </div>
+          <div class="countdown-item">
+            <div class="num silver-gradient-text" id="cdMinutes">00</div>
+            <div class="lbl">Menit</div>
+          </div>
+          <div class="countdown-item">
+            <div class="num silver-gradient-text" id="cdSeconds">00</div>
+            <div class="lbl">Detik</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DETAIL ACARA: AKAD NIKAH & RESEPSI (BG FOTO BLUR + ORNAMEN) -->
+    <section class="event-section">
+      <div class="blur-bg-layer" style="background-image: url('2.jpg');"></div>
+
+      <div class="glass-card ornate-card event-glass-box reveal-left">
+        <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner tr"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner bl"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+
+        <svg class="ornament-crown"><use href="#ornamentCrown" /></svg>
+        <h2 class="event-script-title silver-gradient-text">Akad Nikah</h2>
+        <svg class="ornament-divider small"><use href="#ornamentDivider" /></svg>
+        <div class="event-date silver-gradient-text">SABTU, 26 DESEMBER 2026</div>
+        <div class="event-time">Pukul : 09.00 WIB s.d Selesai</div>
+        <div class="event-venue">KEDIAMAN MEMPELAI WANITA</div>
+        <p class="event-address">
+          Kp. Pasirhuni RT 05 RW 02, Desa Pasirhuni, Kec. Cimaung, Kab. Bandung
+        </p>
+        <a href="#" target="_blank" rel="noopener" class="btn-maps-light maps-link-target">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Buka Maps</span>
+        </a>
+      </div>
+
+      <div class="glass-card ornate-card event-glass-box event-resepsi-spacing reveal-right">
+        <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner tr"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner bl"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+
+        <svg class="ornament-crown"><use href="#ornamentCrown" /></svg>
+        <h2 class="event-script-title silver-gradient-text">Resepsi Nikah</h2>
+        <svg class="ornament-divider small"><use href="#ornamentDivider" /></svg>
+        <div class="event-date silver-gradient-text">MINGGU, 27 DESEMBER 2026</div>
+        <div class="event-time">Pukul : 10.00 WIB s.d Selesai</div>
+        <div class="event-venue">KEDIAMAN MEMPELAI WANITA</div>
+        <p class="event-address">
+          Kp. Pasirhuni RT 05 RW 02, Desa Pasirhuni, Kec. Cimaung, Kab. Bandung
+        </p>
+        <a href="#" target="_blank" rel="noopener" class="btn-maps-light maps-link-target">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Buka Maps</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. SUSUNAN ACARA / RUNDOWN (SCROLL BAWAH) -->
+    <section class="rundown-section">
+      <div class="rundown-header reveal">
+        <svg class="ornament-crown"><use href="#ornamentCrown" /></svg>
+        <h2 class="silver-gradient-text">Susunan Acara</h2>
+        <p>Daftar Kejadian &amp; Rundown Hari Bahagia</p>
+        <svg class="ornament-divider small"><use href="#ornamentDivider" /></svg>
+      </div>
+
+      <div class="rundown-day-group">
+        <div class="rundown-day-badge reveal-left">Sabtu, 26 Desember 2026</div>
+        <div class="timeline-list">
+          <div class="timeline-item reveal-right">
+            <div class="timeline-clock">08.30 WIB</div>
+            <div class="timeline-event-name silver-gradient-text">Penyambutan Keluarga Pria</div>
+            <p class="timeline-event-desc">Kedatangan rombongan keluarga besar Ilham Sudarmawan di kediaman mempelai wanita.</p>
+          </div>
+          <div class="timeline-item reveal-right">
+            <div class="timeline-clock">09.00 WIB</div>
+            <div class="timeline-event-name silver-gradient-text">Prosesi Akad Nikah</div>
+            <p class="timeline-event-desc">Pembacaan ayat suci Al-Qur'an, khutbah nikah, ijab kabul, dan penandatanganan buku nikah.</p>
+          </div>
+          <div class="timeline-item reveal-right">
+            <div class="timeline-clock">10.30 WIB</div>
+            <div class="timeline-event-name silver-gradient-text">Sungkeman &amp; Doa Restu</div>
+            <p class="timeline-event-desc">Momen khidmat memohon doa restu kepada kedua orang tua serta foto keluarga inti.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rundown-day-group">
+        <div class="rundown-day-badge reveal-left">Minggu, 27 Desember 2026</div>
+        <div class="timeline-list">
+          <div class="timeline-item reveal-right">
+            <div class="timeline-clock">10.00 WIB</div>
+            <div class="timeline-event-name silver-gradient-text">Pembukaan Resepsi</div>
+            <p class="timeline-event-desc">Kedua mempelai memasuki pelaminan dan pembukaan acara resepsi pernikahan.</p>
+          </div>
+          <div class="timeline-item reveal-right">
+            <div class="timeline-clock">11.00 WIB</div>
+            <div class="timeline-event-name silver-gradient-text">Ramah Tamah &amp; Jamuan</div>
+            <p class="timeline-event-desc">Menyambut kehadiran tamu undangan, doa restu, dan jamuan hidangan.</p>
+          </div>
+          <div class="timeline-item reveal-right">
+            <div class="timeline-clock">14.00 WIB</div>
+            <div class="timeline-event-name silver-gradient-text">Sesi Foto Bersama &amp; Penutupan</div>
+            <p class="timeline-event-desc">Foto kenangan bersama sahabat dan kerabat hingga acara selesai.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. OUR LOVE STORY (AUTO-SLIDE SAMPING OTOMATIS + BG FOTO BLUR + ORNAMEN) -->
+    <section class="story-section">
+      <div class="blur-bg-layer" style="background-image: url('4.jpg');"></div>
+
+      <div class="story-header reveal">
+        <svg class="ornament-crown"><use href="#ornamentCrown" /></svg>
+        <h2 class="section-serif-title silver-gradient-text">Our Love Story</h2>
+        <div class="swipe-hint-pill">
+          <span class="live-dot"></span>
+          <span>Auto Slide Cerita</span>
+        </div>
+      </div>
+
+      <div class="horizontal-track" id="storyTrack">
+        <!-- Bab 1 -->
+        <article class="horizontal-slide">
+          <div class="glass-story-card ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner tr"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner bl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+
+            <img src="3.jpg" alt="Awal Pertemuan" class="story-photo" />
+            <svg class="ornament-divider small"><use href="#ornamentDivider" /></svg>
+            <h3 class="story-chapter-title silver-gradient-text">Awal Pertemuan</h3>
+            <p class="story-text silver-body-gradient">
+              Pada awalnya, kami adalah dua orang asing yang berjalan di jalannya masing-masing. Tak saling kenal, tak saling sapa hingga akhirnya semesta dengan cara yang indah, mempertemukan kami berdua di satu titik yang sama.
+            </p>
+          </div>
+        </article>
+
+        <!-- Bab 2 -->
+        <article class="horizontal-slide">
+          <div class="glass-story-card ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner tr"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner bl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+
+            <img src="4.jpg" alt="Tumbuh Bersama" class="story-photo" />
+            <svg class="ornament-divider small"><use href="#ornamentDivider" /></svg>
+            <h3 class="story-chapter-title silver-gradient-text">Tumbuh Bersama</h3>
+            <p class="story-text silver-body-gradient">
+              Percakapan sederhana menjadi tawa yang panjang. Tawa yang panjang menjadi nyaman yang menetap. Nyaman itu pelan-pelan menjadi cinta dan kasih sayang yang tidak kami rencanakan. Kami belajar bahwa cinta bukan tentang seberapa cepat ia datang tapi seberapa yakin ia tinggal.
+            </p>
+          </div>
+        </article>
+
+        <!-- Bab 3 -->
+        <article class="horizontal-slide">
+          <div class="glass-story-card ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner tr"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner bl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+
+            <img src="5.jpg" alt="Janji Setia" class="story-photo" />
+            <svg class="ornament-divider small"><use href="#ornamentDivider" /></svg>
+            <h3 class="story-chapter-title silver-gradient-text">Janji Setia</h3>
+            <p class="story-text silver-body-gradient">
+              Dan kini setelah melalui perjalanan yang tidak mudah ini kita berdua berjuang bersama-sama sampai berada di titik ini. Kami berdua yakin bahwa pertemuan ini bukan kebetulan melainkan jawaban dari doa-doa yang kami langitkan. Dengan memohon ridho Allah SWT dan atas doa dan restu kedua orang tua, kami memutuskan untuk menyempurnakan separuh agama, dan melangkah bersama dalam satu tujuan ibadah terpanjang.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="slider-controls">
+        <button type="button" class="slider-arrow" onclick="manualSlide('storyTrack', -1)">&#8592;</button>
+        <div class="slider-dots" id="storyDots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <button type="button" class="slider-arrow" onclick="manualSlide('storyTrack', 1)">&#8594;</button>
+      </div>
+    </section>
+
+    <!-- 7. GALERI FOTO (AUTO-SLIDE SAMPING OTOMATIS + BINGKAI ORNAMEN) -->
+    <section class="gallery-section">
+      <div class="gallery-header reveal">
+        <svg class="ornament-crown"><use href="#ornamentCrown" /></svg>
+        <h2 class="silver-gradient-text">Our Moments</h2>
+        <p>Prewedding Gallery</p>
+        <div class="swipe-hint-pill" style="margin-top: 10px;">
+          <span class="live-dot"></span>
+          <span>Auto Slide Galeri &bull; Ketuk untuk Zoom</span>
+        </div>
+      </div>
+
+      <div class="horizontal-track gallery-track" id="galleryTrack">
+        <div class="gallery-slide">
+          <div class="gallery-frame ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+            <img src="cover.jpg" alt="Galeri 1" class="gallery-swipe-img" onclick="openLightbox(this.src)" />
+          </div>
+        </div>
+        <div class="gallery-slide">
+          <div class="gallery-frame ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+            <img src="1.jpg" alt="Galeri 2" class="gallery-swipe-img" onclick="openLightbox(this.src)" />
+          </div>
+        </div>
+        <div class="gallery-slide">
+          <div class="gallery-frame ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+            <img src="2.jpg" alt="Galeri 3" class="gallery-swipe-img" onclick="openLightbox(this.src)" />
+          </div>
+        </div>
+        <div class="gallery-slide">
+          <div class="gallery-frame ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+            <img src="3.jpg" alt="Galeri 4" class="gallery-swipe-img" onclick="openLightbox(this.src)" />
+          </div>
+        </div>
+        <div class="gallery-slide">
+          <div class="gallery-frame ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+            <img src="4.jpg" alt="Galeri 5" class="gallery-swipe-img" onclick="openLightbox(this.src)" />
+          </div>
+        </div>
+        <div class="gallery-slide">
+          <div class="gallery-frame ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+            <img src="5.jpg" alt="Galeri 6" class="gallery-swipe-img" onclick="openLightbox(this.src)" />
+          </div>
+        </div>
+        <div class="gallery-slide">
+          <div class="gallery-frame ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+            <img src="ilham.jpg" alt="Galeri 7" class="gallery-swipe-img" onclick="openLightbox(this.src)" />
+          </div>
+        </div>
+        <div class="gallery-slide">
+          <div class="gallery-frame ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+            <img src="nia.jpg" alt="Galeri 8" class="gallery-swipe-img" onclick="openLightbox(this.src)" />
+          </div>
+        </div>
+        <div class="gallery-slide">
+          <div class="gallery-frame ornate-card">
+            <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+            <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+            <img src="hitam.jpg" alt="Galeri 9" class="gallery-swipe-img" onclick="openLightbox(this.src)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-controls">
+        <button type="button" class="slider-arrow" onclick="manualSlide('galleryTrack', -1)">&#8592;</button>
+        <span class="gallery-counter" id="galleryCounter">1 / 9</span>
+        <button type="button" class="slider-arrow" onclick="manualSlide('galleryTrack', 1)">&#8594;</button>
+      </div>
+    </section>
+
+    <!-- 8. WEDDING GIFT / AMPLOP DIGITAL (BG FOTO BLUR + ORNAMEN) -->
+    <section class="gift-section">
+      <div class="blur-bg-layer" style="background-image: url('hitam.jpg');"></div>
+
+      <div class="glass-card ornate-card gift-glass-intro reveal">
+        <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner tr"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner bl"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+
+        <svg class="ornament-crown"><use href="#ornamentCrown" /></svg>
+        <h2 class="silver-gradient-text">Wedding Gift</h2>
+        <svg class="ornament-divider small"><use href="#ornamentDivider" /></svg>
+        <p class="silver-body-gradient">
+          Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara cashless.
+        </p>
+        <button class="btn-toggle-gift" id="btnToggleGift">
+          <span>Lihat Rekening</span>
+          <span id="giftArrow">&#9662;</span>
+        </button>
+      </div>
+
+      <div class="gift-cards-container" id="giftCardsContainer">
+        <!-- Kartu BCA: Ilham Sudarmawan -->
+        <div class="atm-card ornate-card">
+          <svg class="card-corner tr"><use href="#ornamentCorner" /></svg>
+          <svg class="card-corner bl"><use href="#ornamentCorner" /></svg>
+          <div class="atm-top">
+            <span class="bca-badge">BCA</span>
+            <div class="atm-chip"></div>
+          </div>
+          <div class="atm-label">Nomor Rekening BCA</div>
+          <div class="atm-number silver-gradient-text">8103042052</div>
+          <div class="atm-bottom">
+            <div>
+              <div class="atm-label">Atas Nama</div>
+              <div class="atm-holder">Ilham Sudarmawan</div>
+            </div>
+            <button class="btn-copy" onclick="copyText('8103042052', 'Nomor rekening BCA berhasil disalin')">
+              Salin Nomor
+            </button>
+          </div>
+        </div>
+
+        <!-- Kartu DANA: Neng Nia Yuningsih -->
+        <div class="atm-card ornate-card">
+          <svg class="card-corner tr"><use href="#ornamentCorner" /></svg>
+          <svg class="card-corner bl"><use href="#ornamentCorner" /></svg>
+          <div class="atm-top">
+            <span class="dana-badge">DANA</span>
+            <div class="atm-chip"></div>
+          </div>
+          <div class="atm-label">Nomor Akun DANA</div>
+          <div class="atm-number silver-gradient-text">088222032960</div>
+          <div class="atm-bottom">
+            <div>
+              <div class="atm-label">Atas Nama</div>
+              <div class="atm-holder">Neng Nia Yuningsih</div>
+            </div>
+            <button class="btn-copy" onclick="copyText('088222032960', 'Nomor DANA berhasil disalin')">
+              Salin Nomor
+            </button>
+          </div>
+        </div>
+
+        <!-- Alamat Hadiah Fisik -->
+        <div class="physical-gift-box ornate-card">
+          <h4 class="silver-gradient-text">Kirim Hadiah Fisik</h4>
+          <p>
+            Kediaman Mempelai Wanita — Kp. Pasirhuni RT 05 RW 02, Desa Pasirhuni, Kec. Cimaung, Kab. Bandung
+          </p>
+          <button
+            class="btn-copy"
+            onclick="copyText('Kp. Pasirhuni RT 05 RW 02, Desa Pasirhuni, Kec. Cimaung, Kab. Bandung (a.n. Neng Nia Yuningsih)', 'Alamat pengiriman berhasil disalin')"
+          >
+            Salin Alamat
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. KARTU UCAPAN DIGITAL & RSVP (BG FOTO BLUR + FIREBASE REAL-TIME) -->
+    <section class="rsvp-section">
+      <div class="blur-bg-layer" style="background-image: url('cover.jpg');"></div>
+
+      <div class="glass-card ornate-card rsvp-glass-card reveal">
+        <svg class="card-corner tl"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner tr"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner bl"><use href="#ornamentCorner" /></svg>
+        <svg class="card-corner br"><use href="#ornamentCorner" /></svg>
+
+        <svg class="ornament-crown"><use href="#ornamentCrown" /></svg>
+        <h2 class="rsvp-title silver-gradient-text">Kartu Ucapan</h2>
+        <div class="rsvp-subtitle">&amp; Konfirmasi Kehadiran</div>
+        <svg class="ornament-divider small"><use href="#ornamentDivider" /></svg>
+        <p class="rsvp-desc">
+          Pilih desain kartu ucapan dan tuliskan doa terbaik Anda untuk Ilham &amp; Neng Nia.
+        </p>
+
+        <div class="rsvp-stats">
+          <div class="stat-box">
+            <div class="count silver-gradient-text" id="countHadir">0</div>
+            <div class="label">Hadir</div>
+          </div>
+          <div class="stat-box">
+            <div class="count silver-gradient-text" id="countTidak">0</div>
+            <div class="label">Tidak Hadir</div>
+          </div>
+        </div>
+
+        <span class="card-style-label">Pilih Desain Kartu Ucapan:</span>
+        <div class="card-theme-picker" id="cardThemePicker">
+          <button type="button" class="theme-option-btn active" data-theme="theme-noir">Dark Noir</button>
+          <button type="button" class="theme-option-btn" data-theme="theme-smoke">Smoked Glass</button>
+          <button type="button" class="theme-option-btn" data-theme="theme-frame">Silver Frame</button>
+        </div>
+
+        <div class="greeting-card-preview theme-noir" id="cardPreviewBox">
+          <div class="monogram-crest">
+            <span class="gc-monogram silver-gradient-text">I &amp; N</span>
+          </div>
+          <p class="gc-body silver-body-gradient" id="previewMessage">“Selamat menempuh hidup baru, semoga sakinah mawaddah warahmah.”</p>
+          <div class="gc-sender" id="previewSender">— Nama Anda</div>
+        </div>
+
+        <form class="rsvp-form" id="rsvpForm">
+          <input type="text" id="senderName" placeholder="Nama Anda" required />
+          <textarea id="senderMessage" rows="3" placeholder="Tulis isi kartu ucapan & doa terbaik..." required></textarea>
+          <select id="attendanceStatus" required>
+            <option value="" disabled selected>Konfirmasi Kehadiran</option>
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+          </select>
+          <button type="submit" class="btn-submit-rsvp" id="btnSubmitRsvp">Kirim Kartu Ucapan</button>
+        </form>
+
+        <div class="wishes-list" id="wishesList"></div>
+      </div>
+    </section>
+
+    <!-- 10. CLOSING & FOOTER -->
+    <footer class="closing-section">
+      <svg class="corner-ornament bl"><use href="#ornamentCorner" /></svg>
+      <svg class="corner-ornament br"><use href="#ornamentCorner" /></svg>
+
+      <svg class="ornament-crown reveal"><use href="#ornamentCrown" /></svg>
+      <p class="closing-hadith silver-body-gradient reveal">
+        “Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, serta semoga Allah mempersatukan kalian berdua dalam kebaikan.”
+      </p>
+      <div class="closing-source reveal">
+        (HR. Abu Dawud, at-Tirmidzi, an-Nasa'i, dan Ibnu Majah)
+      </div>
+
+      <svg class="ornament-divider small reveal"><use href="#ornamentDivider" /></svg>
+      <div class="closing-thanks reveal-left">Kami yang berbahagia</div>
+      <div class="closing-names silver-gradient-text reveal-right">Ilham &amp; Neng Nia</div>
+    </footer>
+
+  </main>
+
+  <!-- PANEL GENERATOR LINK TAMU (?admin=1) -->
+  <div class="admin-modal" id="adminModal">
+    <div class="admin-box">
+      <div class="admin-head">
+        <h3>Buat Link Nama Tamu</h3>
+        <button type="button" onclick="document.getElementById('adminModal').classList.remove('active')">&times;</button>
+      </div>
+      <p class="admin-note">
+        Masukkan URL website undangan Anda (setelah online di Vercel/GitHub) dan ketik daftar nama tamu (satu baris satu nama):
+      </p>
+      <input type="text" id="baseInviteUrl" placeholder="Contoh: https://ilham-nia.vercel.app" />
+      <textarea id="guestNamesInput" rows="4" placeholder="Bapak Budi Santoso&#10;Teh Rina &amp; Suami&#10;Keluarga Besar Kang Dedi"></textarea>
+      <button type="button" class="btn-submit-rsvp" onclick="generateGuestLinks()">Buat Daftar Link &amp; Teks WA</button>
+      <div class="generated-links-list" id="generatedLinksList"></div>
+    </div>
+  </div>
+
+  <!-- TOMBOL MELAYANG KANAN BAWAH -->
+  <div class="floating-controls" id="floatingControls">
+    <button class="fab-btn" id="btnMusic" title="Putar / Jeda Musik (Nadin Amizah - Di Akhir Perang)">
+      <svg id="musicIcon" class="spinning" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+    </button>
+
+    <button class="fab-btn" id="btnAutoScroll" title="Auto Scroll">
+      <svg id="scrollIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+      </svg>
+    </button>
+  </div>
+
+  <!-- LIGHTBOX ZOOM FOTO -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('active')">
+    <img id="lightboxImg" src="" alt="Preview Foto" />
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase SDK (App & Cloud Firestore) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
