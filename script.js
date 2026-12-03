@@ -8,7 +8,7 @@ document.querySelectorAll('.maps-link-target').forEach((link) => {
 });
 
 // =========================================================================
-// 2. KONFIGURASI FIREBASE FIRESTORE (SUDAH TERPASANG)
+// 2. KONFIGURASI FIREBASE FIRESTORE
 // =========================================================================
 const firebaseConfig = {
   apiKey: "AIzaSyApoBlGd6eLVqbazZSzjaraCrRUKgVDw4k",
@@ -28,7 +28,7 @@ if (firebaseConfig.apiKey && firebaseConfig.projectId && typeof firebase !== 'un
 }
 
 // =========================================================================
-// 3. NAMA TAMU OTOMATIS DARI URL (?to=Nama+Tamu) & MODE ADMIN (?admin=1)
+// 3. NAMA TAMU OTOMATIS (?to=Nama) & MODE ADMIN (?admin=1)
 // =========================================================================
 const urlParams = new URLSearchParams(window.location.search);
 const guestParam = urlParams.get('to');
@@ -47,7 +47,7 @@ if (urlParams.get('admin') === '1') {
 }
 
 function generateGuestLinks() {
-  const baseUrl = document.getElementById('baseInviteUrl').value.trim() || 'https://ilham-nia.vercel.app';
+  const baseUrl = document.getElementById('baseInviteUrl').value.trim() || 'https://kholid-wtf.github.io/undangan-ilham-nia';
   const rawNames = document.getElementById('guestNamesInput').value.split('\n');
   const container = document.getElementById('generatedLinksList');
   container.innerHTML = '';
@@ -63,7 +63,7 @@ function generateGuestLinks() {
     row.className = 'gen-item';
     row.innerHTML = `
       <span><strong>${escapeHtml(name)}</strong></span>
-      <button type="button" class="btn-copy">Salin Teks WA</button>
+      <button type="button" class="btn-copy-glass">Salin Teks WA</button>
     `;
     row.querySelector('button').addEventListener('click', () => {
       copyText(waMessage, `Undangan WA untuk ${name} disalin`);
@@ -73,239 +73,144 @@ function generateGuestLinks() {
 }
 
 // =========================================================================
-// 4. BUKA UNDANGAN + MULAI MUSIK LATAR & AUTO-SLIDE SAMPING
+// 4. BUKA UNDANGAN, ANIMASI REVEAL & AUTO-SCROLL HALUS
 // =========================================================================
 const coverScreen = document.getElementById('coverScreen');
 const btnOpen = document.getElementById('btnOpenInvitation');
+const scroller = document.getElementById('invitationScroller');
+const secHero = document.getElementById('secHero');
+const floatingBtns = document.getElementById('floatingBtns');
+const btnAutoScroll = document.getElementById('btnAutoScroll');
+const autoScrollIcon = document.getElementById('autoScrollIcon');
 const bgMusic = document.getElementById('bgMusic');
-const floatingControls = document.getElementById('floatingControls');
 const musicIcon = document.getElementById('musicIcon');
-let isPlaying = false;
+
+let isPlayingMusic = false;
+let isAutoScrolling = false;
+let scrollAccumulator = 0;
+let lastFrameTime = null;
+const AUTO_SCROLL_SPEED = 42; // piksel per detik
+
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  },
+  {
+    root: scroller,
+    threshold: 0.12
+  }
+);
+
+document.querySelectorAll('.reveal-up').forEach((el) => {
+  revealObserver.observe(el);
+});
+
+function updateAutoScrollIcon() {
+  autoScrollIcon.innerHTML = isAutoScrolling
+    ? '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>'
+    : '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+}
+
+function autoScrollLoop(timestamp) {
+  if (!isAutoScrolling) {
+    lastFrameTime = null;
+    return;
+  }
+
+  if (lastFrameTime !== null) {
+    const deltaSec = (timestamp - lastFrameTime) / 1000;
+    scrollAccumulator += AUTO_SCROLL_SPEED * deltaSec;
+
+    if (scrollAccumulator >= 1) {
+      const step = Math.floor(scrollAccumulator);
+      scroller.scrollTop += step;
+      scrollAccumulator -= step;
+    }
+
+    if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) {
+      isAutoScrolling = false;
+      updateAutoScrollIcon();
+      lastFrameTime = null;
+      return;
+    }
+  }
+
+  lastFrameTime = timestamp;
+  requestAnimationFrame(autoScrollLoop);
+}
+
+function startAutoScroll() {
+  if (isAutoScrolling) return;
+  isAutoScrolling = true;
+  lastFrameTime = null;
+  updateAutoScrollIcon();
+  requestAnimationFrame(autoScrollLoop);
+}
+
+function stopAutoScroll() {
+  if (!isAutoScrolling) return;
+  isAutoScrolling = false;
+  lastFrameTime = null;
+  updateAutoScrollIcon();
+}
+
+scroller.addEventListener('touchstart', stopAutoScroll, { passive: true });
+scroller.addEventListener('wheel', stopAutoScroll, { passive: true });
+
+btnAutoScroll.addEventListener('click', () => {
+  if (isAutoScrolling) {
+    stopAutoScroll();
+    showToast('Auto-scroll dijeda');
+  } else {
+    if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 4) {
+      scroller.scrollTop = 0;
+    }
+    startAutoScroll();
+    showToast('Auto-scroll aktif');
+  }
+});
 
 btnOpen.addEventListener('click', () => {
   coverScreen.classList.add('opened');
-  document.body.classList.remove('locked');
-  floatingControls.style.display = 'flex';
-  startAllHorizontalAutoSlides();
+  floatingBtns.style.display = 'flex';
+
+  setTimeout(() => {
+    secHero.classList.add('hero-entered');
+  }, 180);
+
+  setTimeout(() => {
+    startAutoScroll();
+  }, 3600);
 
   bgMusic.play().then(() => {
-    isPlaying = true;
+    isPlayingMusic = true;
     musicIcon.classList.add('spinning');
   }).catch(() => {
-    isPlaying = false;
+    isPlayingMusic = false;
     musicIcon.classList.remove('spinning');
   });
 });
 
 document.getElementById('btnMusic').addEventListener('click', () => {
-  if (isPlaying) {
+  if (isPlayingMusic) {
     bgMusic.pause();
-    isPlaying = false;
+    isPlayingMusic = false;
     musicIcon.classList.remove('spinning');
     showToast('Musik dijeda');
   } else {
     bgMusic.play();
-    isPlaying = true;
+    isPlayingMusic = true;
     musicIcon.classList.add('spinning');
     showToast('Memutar: Nadin Amizah - Di Akhir Perang');
   }
 });
 
 // =========================================================================
-// 5. FITUR AUTO-SCROLL VERTIKAL HALUS
-// =========================================================================
-let autoScrollInterval = null;
-const btnAutoScroll = document.getElementById('btnAutoScroll');
-const scrollIcon = document.getElementById('scrollIcon');
-
-btnAutoScroll.addEventListener('click', () => {
-  if (autoScrollInterval) {
-    clearInterval(autoScrollInterval);
-    autoScrollInterval = null;
-    scrollIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
-    showToast('Auto-scroll berhenti');
-  } else {
-    autoScrollInterval = setInterval(() => {
-      window.scrollBy(0, 1);
-      if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 2) {
-        clearInterval(autoScrollInterval);
-        autoScrollInterval = null;
-        scrollIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
-      }
-    }, 22);
-    scrollIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
-    showToast('Auto-scroll aktif');
-  }
-});
-
-// =========================================================================
-// 6. AUTO-SLIDE SAMPING OTOMATIS (LANGSUNG BERGERAK SAAT TERLIHAT DI LAYAR)
-// =========================================================================
-const carouselControllers = {};
-
-function setupAutoCarousel({ trackId, slideSelector, dotsId, counterId, intervalMs }) {
-  const track = document.getElementById(trackId);
-  if (!track) return;
-
-  const slides = track.querySelectorAll(slideSelector);
-  const total = slides.length;
-  if (total <= 1) return;
-
-  let currentIndex = 0;
-  let timer = null;
-  let initialKickoff = null;
-  let resumeTimeout = null;
-  let isInView = false;
-
-  function updateIndicators(idx) {
-    currentIndex = idx;
-    if (dotsId) {
-      const dotsWrap = document.getElementById(dotsId);
-      if (dotsWrap) {
-        dotsWrap.querySelectorAll('.dot').forEach((d, i) => {
-          d.classList.toggle('active', i === idx);
-        });
-      }
-    }
-    if (counterId) {
-      const counterEl = document.getElementById(counterId);
-      if (counterEl) {
-        counterEl.textContent = `${idx + 1} / ${total}`;
-      }
-    }
-  }
-
-  function goToSlide(idx) {
-    const targetIdx = ((idx % total) + total) % total;
-    const targetSlide = slides[targetIdx];
-    if (!targetSlide) return;
-
-    const targetLeft = targetSlide.offsetLeft - (track.clientWidth - targetSlide.offsetWidth) / 2;
-    track.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-    updateIndicators(targetIdx);
-  }
-
-  function stopAuto() {
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
-    }
-    if (initialKickoff) {
-      clearTimeout(initialKickoff);
-      initialKickoff = null;
-    }
-    if (resumeTimeout) {
-      clearTimeout(resumeTimeout);
-      resumeTimeout = null;
-    }
-  }
-
-  function startAuto(quickStart = false) {
-    stopAuto();
-    if (quickStart) {
-      initialKickoff = setTimeout(() => {
-        goToSlide(currentIndex + 1);
-        timer = setInterval(() => {
-          goToSlide(currentIndex + 1);
-        }, intervalMs);
-      }, 1500);
-    } else {
-      timer = setInterval(() => {
-        goToSlide(currentIndex + 1);
-      }, intervalMs);
-    }
-  }
-
-  function pauseTemporarily() {
-    stopAuto();
-    resumeTimeout = setTimeout(() => {
-      if (isInView) startAuto(false);
-    }, 4000);
-  }
-
-  // Pantau geseran manual
-  track.addEventListener('scroll', () => {
-    let closestIdx = 0;
-    let minDiff = Infinity;
-    const trackCenter = track.scrollLeft + track.clientWidth / 2;
-
-    slides.forEach((slide, i) => {
-      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-      const diff = Math.abs(trackCenter - slideCenter);
-      if (diff < minDiff) {
-        minDiff = diff;
-        closestIdx = i;
-      }
-    });
-    updateIndicators(closestIdx);
-  }, { passive: true });
-
-  // Jeda sejenak saat disentuh/ditahan
-  track.addEventListener('touchstart', pauseTemporarily, { passive: true });
-  track.addEventListener('pointerdown', pauseTemporarily, { passive: true });
-  track.addEventListener('mouseenter', stopAuto);
-  track.addEventListener('mouseleave', () => {
-    if (isInView) startAuto(false);
-  });
-
-  // Otomatis mulai berjalan begitu bagian ini terlihat di layar
-  const viewObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        isInView = entry.isIntersecting;
-        if (entry.isIntersecting) {
-          startAuto(true);
-        } else {
-          stopAuto();
-        }
-      });
-    },
-    { threshold: 0.35 }
-  );
-  viewObserver.observe(track);
-
-  carouselControllers[trackId] = {
-    step(dir) {
-      goToSlide(currentIndex + dir);
-      pauseTemporarily();
-    },
-    startAuto: () => startAuto(true)
-  };
-}
-
-function manualSlide(trackId, direction) {
-  if (carouselControllers[trackId]) {
-    carouselControllers[trackId].step(direction);
-  }
-}
-
-function startAllHorizontalAutoSlides() {
-  Object.values(carouselControllers).forEach((ctrl) => ctrl.startAuto());
-}
-
-setupAutoCarousel({
-  trackId: 'coupleTrack',
-  slideSelector: '.horizontal-slide',
-  dotsId: 'coupleDots',
-  intervalMs: 3400
-});
-
-setupAutoCarousel({
-  trackId: 'storyTrack',
-  slideSelector: '.horizontal-slide',
-  dotsId: 'storyDots',
-  intervalMs: 4800
-});
-
-setupAutoCarousel({
-  trackId: 'galleryTrack',
-  slideSelector: '.gallery-slide',
-  counterId: 'galleryCounter',
-  intervalMs: 2600
-});
-
-// =========================================================================
-// 7. LIVE COUNTDOWN KE MINGGU, 27 DESEMBER 2026 PUKUL 10:00 WIB
+// 5. LIVE COUNTDOWN KE MINGGU, 27 DESEMBER 2026 PUKUL 10:00 WIB
 // =========================================================================
 const targetDate = new Date('2026-12-27T10:00:00+07:00').getTime();
 
@@ -314,7 +219,6 @@ function updateCountdown() {
   const distance = targetDate - now;
 
   let d = '00', h = '00', m = '00', s = '00';
-
   if (distance > 0) {
     d = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
     h = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
@@ -322,36 +226,26 @@ function updateCountdown() {
     s = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
   }
 
-  const coverD = document.getElementById('coverCdDays');
-  if (coverD) {
-    coverD.textContent = d;
-    document.getElementById('coverCdHours').textContent = h;
-    document.getElementById('coverCdMinutes').textContent = m;
-    document.getElementById('coverCdSeconds').textContent = s;
-  }
-
-  const mainD = document.getElementById('cdDays');
-  if (mainD) {
-    mainD.textContent = d;
-    document.getElementById('cdHours').textContent = h;
-    document.getElementById('cdMinutes').textContent = m;
-    document.getElementById('cdSeconds').textContent = s;
-  }
+  document.getElementById('cdDays').textContent = d;
+  document.getElementById('cdHours').textContent = h;
+  document.getElementById('cdMinutes').textContent = m;
+  document.getElementById('cdSeconds').textContent = s;
 }
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
 // =========================================================================
-// 8. TOGGLE AMPLOP DIGITAL & SALIN TEKS
+// 6. LIGHTBOX FOTO, SALIN TEKS & TOAST
 // =========================================================================
-const btnToggleGift = document.getElementById('btnToggleGift');
-const giftCardsContainer = document.getElementById('giftCardsContainer');
-const giftArrow = document.getElementById('giftArrow');
+function openLightbox(src) {
+  stopAutoScroll();
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('active');
+}
 
-btnToggleGift.addEventListener('click', () => {
-  const isOpen = giftCardsContainer.classList.toggle('open');
-  giftArrow.innerHTML = isOpen ? '&#9652;' : '&#9662;';
-});
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+}
 
 function copyText(text, msg) {
   navigator.clipboard.writeText(text).then(() => {
@@ -367,15 +261,7 @@ function showToast(message) {
 }
 
 // =========================================================================
-// 9. LIGHTBOX GALERI
-// =========================================================================
-function openLightbox(src) {
-  document.getElementById('lightboxImg').src = src;
-  document.getElementById('lightbox').classList.add('active');
-}
-
-// =========================================================================
-// 10. KARTU UCAPAN DIGITAL & RSVP (FIREBASE REAL-TIME / LOCAL FALLBACK)
+// 7. KARTU UCAPAN DIGITAL & RSVP (FIREBASE REAL-TIME)
 // =========================================================================
 let selectedCardTheme = 'theme-noir';
 const cardPreviewBox = document.getElementById('cardPreviewBox');
@@ -384,12 +270,16 @@ const senderMessageInput = document.getElementById('senderMessage');
 const previewSender = document.getElementById('previewSender');
 const previewMessage = document.getElementById('previewMessage');
 
-document.querySelectorAll('.theme-option-btn').forEach((btn) => {
+[senderNameInput, senderMessageInput, document.getElementById('attendanceStatus')].forEach((el) => {
+  el.addEventListener('focus', stopAutoScroll);
+});
+
+document.querySelectorAll('.theme-chip').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.theme-option-btn').forEach((b) => b.classList.remove('active'));
+    document.querySelectorAll('.theme-chip').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     selectedCardTheme = btn.dataset.theme;
-    cardPreviewBox.className = 'greeting-card-preview ' + selectedCardTheme;
+    cardPreviewBox.className = 'live-card-preview ' + selectedCardTheme;
   });
 });
 
@@ -433,13 +323,13 @@ function renderWishes(wishes) {
 
     const cardTheme = item.theme || 'theme-noir';
     const div = document.createElement('div');
-    div.className = 'wish-card-item ' + cardTheme;
+    div.className = 'wish-item-box ' + cardTheme;
     div.innerHTML = `
-      <div class="wish-header">
-        <span class="wish-sender">${escapeHtml(item.name)}</span>
-        <span class="wish-badge ${item.status === 'Tidak Hadir' ? 'absent' : ''}">${escapeHtml(item.status)}</span>
+      <div class="wish-top-row">
+        <span class="wish-author-name">${escapeHtml(item.name)}</span>
+        <span class="wish-status-tag">${escapeHtml(item.status)}</span>
       </div>
-      <p class="wish-message">“${escapeHtml(item.message)}”</p>
+      <p class="wish-body-txt">“${escapeHtml(item.message)}”</p>
     `;
     listEl.appendChild(div);
   });
@@ -454,13 +344,10 @@ if (db) {
     .onSnapshot(
       (snapshot) => {
         const wishes = [];
-        snapshot.forEach((doc) => {
-          wishes.push(doc.data());
-        });
+        snapshot.forEach((doc) => wishes.push(doc.data()));
         renderWishes(wishes.length > 0 ? wishes : defaultWishes);
       },
-      (err) => {
-        console.error('Firestore listener error:', err);
+      () => {
         const saved = localStorage.getItem(STORAGE_KEY);
         renderWishes(saved ? JSON.parse(saved) : defaultWishes);
       }
@@ -493,7 +380,6 @@ document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
       });
       showToast('Kartu ucapan terkirim secara real-time');
     } catch (err) {
-      console.error('Gagal menyimpan ke Firestore:', err);
       showToast('Gagal menyimpan ke Firebase, cek Rules Firestore');
     }
   } else {
@@ -502,28 +388,12 @@ document.getElementById('rsvpForm').addEventListener('submit', async (e) => {
     wishes.unshift({ name, message, status, theme: selectedCardTheme });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
     renderWishes(wishes);
-    showToast('Kartu ucapan tersimpan (Mode Lokal)');
+    showToast('Kartu ucapan tersimpan');
   }
 
   senderMessageInput.value = '';
   previewMessage.textContent = '“Selamat menempuh hidup baru, semoga sakinah mawaddah warahmah.”';
   document.getElementById('attendanceStatus').selectedIndex = 0;
   btnSubmit.disabled = false;
-  btnSubmit.textContent = 'Kirim Kartu Ucapan';
+  btnSubmit.textContent = 'Kirim Ucapan';
 });
-
-// =========================================================================
-// 11. OBSERVER ANIMASI SCROLL (BAWAH, KIRI, DAN KANAN)
-// =========================================================================
-const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
-revealElements.forEach((el) => observer.observe(el));
