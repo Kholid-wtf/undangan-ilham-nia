@@ -1665,3 +1665,94 @@ body.locked {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* ================= CREATOR SIGNATURE (MENTOK PALING BAWAH) ================= */
+.closing-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 18px !important;
+}
+
+.creator-signature {
+  margin-top: 150px;
+  padding-bottom: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.creator-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 180px;
+  margin-bottom: 4px;
+}
+
+.creator-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 212, 216, 0.35), transparent);
+}
+
+.creator-diamond {
+  font-size: 7px;
+  color: rgba(212, 212, 216, 0.55);
+}
+
+.creator-caption {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: rgba(212, 212, 216, 0.58);
+}
+
+.creator-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 212, 216, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.creator-badge:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.38);
+  transform: translateY(-1px);
+}
+
+.creator-author {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.creator-sep {
+  font-size: 10px;
+  color: rgba(212, 212, 216, 0.35);
+}
+
+.creator-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  color: rgba(228, 228, 231, 0.78);
+}
